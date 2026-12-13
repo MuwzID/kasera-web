@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasera — Kas Rapi, Usaha Naik | Aplikasi Pembukuan UMKM Dagang</title>
+  <meta name="description" content="Kasera: aplikasi pembukuan cerdas untuk UMKM dagang. Pisahkan uang usaha dan pribadi otomatis, scan nota grosir dalam hitungan detik, dan siap ajukan KUR tanpa istilah akuntansi yang bikin pusing.">
+  <meta name="theme-color" content="#0074E8">
+  <link rel="canonical" href="https://kaseraumkm.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaseraumkm.id/">
+  <meta property="og:title" content="Kasera — Kas Rapi, Usaha Naik">
+  <meta property="og:description" content="Era Baru Pembukuan UMKM Dagang. Coba demo gratis sekarang.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon & Font -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo-kasera.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Utility Grid & Stylesheet Terpisah -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body id="top">
+
+<!-- Sprite Ikon SVG Kustom Kasera -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ki-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l9 4.6H3z"/><path d="M6.5 11.5V17M12 11.5V17M17.5 11.5V17M3.5 20.5h17"/></g><circle cx="12" cy="6.5" r="1.2" style="fill:var(--ki-accent,#F5B800);stroke:none"/></symbol>
+  <symbol id="ki-bawah" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g></symbol>
+  <symbol id="ki-buku" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 11.5h6M9 15h6"/></g><path d="M12.6 3v6.6l2.2-1.5 2.2 1.5V3z" style="fill:var(--ki-accent,#F5B800);stroke:none"/></symbol>
+  <symbol id="ki-centang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" style="fill:var(--ki-accent,#F5B800);stroke:none;fill-opacity:0.4"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.3-5.8"/></g></symbol>
+  <symbol id="ki-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.5L7 20v-4a3 3 0 0 1-3-3z"/><path d="M8.5 9.5h.01M15.5 9.5h.01" stroke-width="2.6"/></g><circle cx="12" cy="9.5" r="1.4" style="fill:var(--ki-accent,#F5B800);stroke:none"/></symbol>
+  <symbol id="ki-gembok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="10.5" width="14.4" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g><circle cx="12" cy="15.5" r="1.5" style="fill:var(--ki-accent,#F5B800);stroke:none"/></symbol>
+  <symbol id="ki-grafik" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19v-5M12 19V9" stroke-width="3"/></g><path d="M17.5 19V5" style="fill:none;stroke:var(--ki-accent,#F5B800);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+  <symbol id="ki-kardus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.6L12 3l8.5 4.6v8.8L12 21l-8.5-4.6z"/><path d="M3.5 7.6l8.5 4.6 8.5-4.6M12 12.2V21"/></g><path d="M7.7 5.3l8.6 4.7" style="fill:none;stroke:var(--ki-accent,#F5B800);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+  <symbol id="ki-kilau" viewBox="0 0 24 24"><path d="M10.5 6l1.9 5.2 5.1 1.8-5.1 1.9-1.9 5.1-1.9-5.1L3.5 13l5.1-1.8z" style="fill:var(--ki-accent,#F5B800);stroke:none;fill-opacity:0.9"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 6l1.9 5.2 5.1 1.8-5.1 1.9-1.9 5.1-1.9-5.1L3.5 13l5.1-1.8z"/><path d="M18.5 3.5v4M16.5 5.5h4"/></g></symbol>
+  <symbol id="ki-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 17.5h16"/></g><path d="M4 12h10" style="fill:none;stroke:var(--ki-accent,#F5B800);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+  <symbol id="ki-nota" viewBox="0 0 24 24"><rect x="9.3" y="14.2" width="3.8" height="2.1" rx="1" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9.5 8h5M9.5 11.5h5"/></g></symbol>
+  <symbol id="ki-panah-kanan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></g></symbol>
+  <symbol id="ki-perkakas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><circle cx="5.7" cy="18.3" r="1.1" style="fill:var(--ki-accent,#F5B800);stroke:none"/></symbol>
+  <symbol id="ki-qris" viewBox="0 0 24 24"><rect x="12.8" y="10.8" width="2.8" height="2.8" rx="0.6" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M10 18.5h4"/><rect x="8.4" y="6.4" width="2.8" height="2.8" rx=".6" fill="currentColor" stroke="none"/><rect x="12.8" y="6.4" width="2.8" height="2.8" rx=".6" fill="currentColor" stroke="none"/><rect x="8.4" y="10.8" width="2.8" height="2.8" rx=".6" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="ki-rumah" viewBox="0 0 24 24"><rect x="10" y="14" width="4" height="6" rx="1.2" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/></g></symbol>
+  <symbol id="ki-scan" viewBox="0 0 24 24"><rect x="7.5" y="10.9" width="9" height="2.2" rx="1.1" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16"/></g></symbol>
+  <symbol id="ki-teman-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.5L7 20v-4a3 3 0 0 1-3-3z"/><path d="M9 8.6h.01M15 8.6h.01" stroke-width="3"/></g><path d="M9.4 11.8q2.6 2 5.2 0" style="fill:none;stroke:var(--ki-accent,#F5B800);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+  <symbol id="ki-tick" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.6" stroke-width="2.6"/></g></symbol>
+  <symbol id="ki-tim" viewBox="0 0 24 24"><circle cx="17" cy="9.4" r="2.5" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.3" r="3.3"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M16.2 14.5c2.7.3 4.6 2 4.6 5"/><circle cx="17" cy="9.4" r="2.5"/></g></symbol>
+  <symbol id="ki-toko" viewBox="0 0 24 24"><rect x="10" y="14" width="4" height="6" rx="1" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.4-5h13.2l1.4 5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.33 0 2.7 2.7 0 0 0 5.34 0A2.7 2.7 0 0 0 20 9.5"/><path d="M5.5 12.6V20h13v-7.4"/></g></symbol>
+  <symbol id="ki-tunai" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8" style="fill:var(--ki-accent,#F5B800);stroke:none"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.2 12h.01M17.8 12h.01" stroke-width="2.6"/></g></symbol>
+  <symbol id="ki-tutup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+</svg>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="wrap flex items-center justify-between h-16">
+    <a href="#top" class="flex items-center gap-2.5 font-extrabold text-xl" style="color:var(--n9);text-decoration:none">
+      <img src="assets/logo-kasera.svg" alt="Logo Kasera" class="lg">
+      Kasera
+    </a>
+    <nav class="hidden md:flex gap-1" aria-label="Menu utama">
+      <a class="nl" href="#fitur">Fitur</a>
+      <a class="nl" href="#tampilan">Tampilan</a>
+      <a class="nl" href="#harga">Harga</a>
+      <a class="nl" href="#edukasi">Edukasi</a>
+      <a class="nl" href="#kemitraan">Kemitraan</a>
+      <a class="nl" href="#faq">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a class="btn btn-p sm hidden sm:inline-flex" href="https://kasera-app.vercel.app" target="_blank" rel="noopener noreferrer">Coba Demo Gratis</a>
+      <button id="ham" class="ham md:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="mmenu">
+        <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mmenu" class="mmenu md:hidden">
+    <a class="nl" href="#fitur">Fitur</a>
+    <a class="nl" href="#tampilan">Tampilan</a>
+    <a class="nl" href="#harga">Harga</a>
+    <a class="nl" href="#edukasi">Edukasi</a>
+    <a class="nl" href="#kemitraan">Kemitraan</a>
+    <a class="nl" href="#faq">FAQ</a>
+    <a class="btn btn-p" style="margin-top:8px" href="https://kasera-app.vercel.app" target="_blank" rel="noopener noreferrer">Coba Demo Gratis</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="wrap grid lg:grid-cols-2 gap-10 items-center py-14 lg:py-24">
+      <div>
+        <span class="badge"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-kilau"></use></svg> Didukung Sera AI &amp; Scan Nota OCR</span>
+        <div class="eb">Era Baru Pembukuan UMKM Dagang</div>
+        <h1>Kas Rapi, <span class="hl">Usaha Naik.</span></h1>
+        <p class="lead">Aplikasi pembukuan cerdas khusus UMKM dagang. Pisahkan uang usaha dan pribadi otomatis, scan nota grosir dalam hitungan detik, hingga siap ajukan KUR, tanpa istilah akuntansi yang bikin pusing.</p>
+        <div class="flex flex-wrap gap-4">
+          <a class="btn btn-p" href="https://kasera-app.vercel.app" target="_blank" rel="noopener noreferrer">
+            Coba Demo Aplikasi Sekarang <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-panah-kanan"></use></svg>
+          </a>
+          <button class="btn btn-o" type="button" data-play>Google Play (Segera Hadir)</button>
+        </div>
+        <div class="trust">
+          <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg> Tanpa Iklan</span>
+          <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg> Bahasa Sehari-hari</span>
+          <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg> Mode Offline-First</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-label="Pratinjau aplikasi Kasera">
+        <div class="phone">
+          <div class="hello">Selamat siang, Kasera</div>
+          <div class="sub">Warung Sembako Barokah</div>
+          <div class="pc">
+            <span class="eyes"><i></i><i></i></span>
+            <small>Total Kas &amp; Bank</small>
+            <b>Rp 14,97 jt</b>
+            <span class="pp"><svg class="ki xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tunai"></use></svg> Tunai Rp 5,05 jt</span>
+            <span class="pp"><svg class="ki xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-qris"></use></svg> Bank Rp 9,92 jt</span>
+          </div>
+          <div class="ps">
+            <div>Pemasukan<b class="up">Rp 7,42 jt</b></div>
+            <div>Pengeluaran<b class="down">Rp 3,65 jt</b></div>
+            <div>Piutang<b style="color:var(--b6)">Rp 1,25 jt</b></div>
+            <div>Utang<b style="color:#B45309">Rp 800 rb</b></div>
+          </div>
+          <div class="ph-qa">
+            <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-nota"></use></svg>Catat</span>
+            <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-scan"></use></svg>Scan</span>
+            <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-kardus"></use></svg>Stok</span>
+            <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-grafik"></use></svg>Laporan</span>
+          </div>
+          <div class="ph-chip"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-rumah"></use></svg> Ambil Uang Pribadi Terpisah</div>
+        </div>
+
+        <div class="float f1">
+          <div class="ring"><b>88</b></div>
+          <div>Skor KUR<br><span class="up">88/100 · Siap ajukan</span></div>
+        </div>
+        <div class="float f2">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-teman-ai"></use></svg></div>
+          <div>Sera AI: “Laba bulan ini naik 12,4%!”</div>
+        </div>
+        <div class="float f3">
+          <div class="itile" style="background:var(--y1);color:#8A5A00"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-rumah"></use></svg></div>
+          <div>Prive terpisah otomatis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASALAH & SOLUSI -->
+  <section id="masalah" class="sec">
+    <div class="wrap">
+      <div class="sh">
+        <span class="kick">Masalah &amp; Solusi</span>
+        <h2>Kenapa Banyak Warung Ramai tapi Uangnya Nggak Kelihatan?</h2>
+        <p>Lima masalah yang hampir pasti dialami pedagang, dan cara Kasera membereskannya.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card pcard">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tunai"></use></svg></div>
+          <div>
+            <div class="mas">Uang laci tercampur belanja dapur</div>
+            <div class="sol"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg><span><b>Solusi:</b> Kategori “Ambil Uang Pribadi” memisahkan prive otomatis, jadi laba usaha tetap jujur.</span></div>
+          </div>
+        </div>
+        <div class="card pcard">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-toko"></use></svg></div>
+          <div>
+            <div class="mas">Lupa hitung penyusutan kulkas &amp; etalase</div>
+            <div class="sol"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg><span><b>Solusi:</b> Atur persen susut sekali, Kasera memotongnya dari laba setiap bulan.</span></div>
+          </div>
+        </div>
+        <div class="card pcard">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-nota"></use></svg></div>
+          <div>
+            <div class="mas">Malas ketik nota grosir yang panjang</div>
+            <div class="sol"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg><span><b>Solusi:</b> Foto nota, nominal dan kategori terbaca otomatis dalam kurang dari 15 detik.</span></div>
+          </div>
+        </div>
+        <div class="card pcard">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bank"></use></svg></div>
+          <div>
+            <div class="mas">Bingung bikin laporan buat KUR</div>
+            <div class="sol"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg><span><b>Solusi:</b> Laba Rugi dan Arus Kas siap ekspor PDF/Excel, lengkap dengan Skor Kesiapan KUR.</span></div>
+          </div>
+        </div>
+        <div class="card pcard">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-gembok"></use></svg></div>
+          <div>
+            <div class="mas">Takut kasir lihat laba bersih</div>
+            <div class="sol"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-centang"></use></svg><span><b>Solusi:</b> Mode Privasi Kasir (PIN) menyembunyikan saldo dan laba, tombol hapus ikut terkunci.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 FITUR UNGGULAN -->
+  <section id="fitur" class="sec alt">
+    <div class="wrap">
+      <div class="sh">
+        <span class="kick">7 Fitur Unggulan</span>
+        <h2>Semua yang dibutuhkan warung, dalam satu aplikasi</h2>
+        <p>Pilih fitur di bawah untuk melihat cara kerjanya.</p>
+      </div>
+      <div class="grid lg:grid-cols-[330px_1fr] gap-6 items-start">
+        <div class="tabs" role="tablist" aria-label="Fitur Kasera">
+          <button class="tab on" role="tab" data-tab="0" aria-selected="true"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-rumah"></use></svg><span>Catat Kas &amp; Pisah Prive</span></button>
+          <button class="tab" role="tab" data-tab="1" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-scan"></use></svg><span>Kamera Scan Nota AI (OCR)</span></button>
+          <button class="tab" role="tab" data-tab="2" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-teman-ai"></use></svg><span>Asisten Cerdas Sera AI</span></button>
+          <button class="tab" role="tab" data-tab="3" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-grafik"></use></svg><span>Laporan Otomatis &amp; Skor KUR</span></button>
+          <button class="tab" role="tab" data-tab="4" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-gembok"></use></svg><span>Mode Privasi Kasir &amp; Audit Log</span></button>
+          <button class="tab" role="tab" data-tab="5" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-chat"></use></svg><span>Faktur, Tagihan &amp; Pengingat WA</span></button>
+          <button class="tab" role="tab" data-tab="6" aria-selected="false"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-kardus"></use></svg><span>Stok Dagang &amp; Penyusutan</span></button>
+        </div>
+
+        <div class="card">
+          <div class="panel" role="tabpanel" data-panel="0">
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-rumah"></use></svg></div>
+            <span class="tag tg">Gratis</span>
+            <h3>Catat Kas &amp; Pisah Prive</h3>
+            <p>Kategori khusus “Ambil Uang Pribadi” menjaga laba usaha tidak tercampur belanja rumah tangga. Catat penjualan tunai dan QRIS dalam hitungan detik.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Laba usaha tidak tercampur uang dapur</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Dua dompet terpisah: Uang Laci (Tunai) dan Rekening &amp; QRIS</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Kategori sederhana, tanpa istilah akuntansi yang bikin pusing</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="1" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-scan"></use></svg></div>
+            <span class="tag tp">Pro</span>
+            <h3>Kamera Scan Nota AI (OCR)</h3>
+            <p>Foto struk kulakan grosir, nominal dan kategori langsung terbaca otomatis dalam kurang dari 15 detik.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Cukup jepret nota, cek, lalu simpan</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Hemat waktu mengetik nota yang panjang</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Hasil bisa diedit dulu sebelum disimpan</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="2" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-teman-ai"></use></svg></div>
+            <span class="tag tg">Gratis + Pro</span>
+            <h3>Asisten Cerdas Sera AI</h3>
+            <p>Tanya kondisi kas, stok kritis, atau saran menaikkan untung, layaknya ngobrol dengan konsultan pribadi.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Jawaban dalam bahasa sehari-hari</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Paham kondisi kas dan stok tokomu</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Kuota tanya harian gratis, akses penuh di Pro</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="3" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-grafik"></use></svg></div>
+            <span class="tag tp">Pro</span>
+            <h3>Laporan Otomatis &amp; Skor KUR</h3>
+            <p>Laba Rugi dan Arus Kas tersusun otomatis, siap diekspor, plus simulasi plafon KUR yang aman untuk usahamu.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Laba Rugi dan Arus Kas otomatis</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Ekspor PDF dan Excel siap dibawa ke bank</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Skor Kesiapan KUR dan simulasi plafon</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="4" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-gembok"></use></svg></div>
+            <span class="tag tp">Pro</span>
+            <h3>Mode Privasi Kasir &amp; Audit Log</h3>
+            <p>Sembunyikan total saldo dan laba saat HP dipegang karyawan. Riwayat transaksi tetap aman tanpa tombol hapus sembarangan.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Dikunci dengan PIN 4 digit</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Saldo, laba, dan tombol hapus tersembunyi</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Audit log mencatat siapa mengubah apa</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="5" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-chat"></use></svg></div>
+            <span class="tag tp">Pro</span>
+            <h3>Faktur, Tagihan &amp; Pengingat WA</h3>
+            <p>Pantau piutang pelanggan dan utang pemasok, lalu kirim pengingat sopan langsung ke WhatsApp.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Status Lunas, Sebagian, dan Jatuh Tempo yang jelas</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Pengingat siap kirim hanya dengan 1 klik</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Tagihan grosir tidak lagi terlewat</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" data-panel="6" hidden>
+            <div class="bigico"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-kardus"></use></svg></div>
+            <span class="tag tg">Gratis</span>
+            <h3>Stok Dagang &amp; Penyusutan</h3>
+            <p>Pantau stok menipis sekaligus hitung penyusutan aset toko (kulkas, etalase, timbangan) secara otomatis.</p>
+            <ul class="ticks">
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Notifikasi stok yang hampir habis</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Daftar peralatan lengkap dengan persen susut</span></li>
+              <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Penyusutan otomatis masuk hitungan laba</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI 4 PRATINJAU LAYAR APLIKASI -->
+  <section id="tampilan" class="sec">
+    <div class="wrap">
+      <div class="sh">
+        <span class="kick">Pratinjau Aplikasi</span>
+        <h2>Lihat langsung isi aplikasinya</h2>
+        <p>Tampilan bersih dan ringan yang langsung akrab di HP pedagang sejak hari pertama.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Layar 1: Beranda -->
+        <div class="shot-item">
+          <div class="shot-phone" aria-label="Tampilan Beranda Kasera">
+            <div class="m-body">
+              <div class="m-top">
+                <span>Warung Barokah</span>
+                <span class="m-pill-pro">PRO</span>
+              </div>
+              <div class="m-blue">
+                <small>Total Kas &amp; Bank</small>
+                <strong>Rp 14,97 jt</strong>
+                <div class="m-pills">
+                  <span>Tunai 5,05 jt</span>
+                  <span>Bank 9,92 jt</span>
+                </div>
+              </div>
+              <div class="m-grid2">
+                <div class="m-stat">Pemasukan<b class="up">Rp 7,42 jt</b></div>
+                <div class="m-stat">Pengeluaran<b class="down">Rp 3,65 jt</b></div>
+                <div class="m-stat">Piutang<b style="color:var(--b6)">Rp 1,25 jt</b></div>
+                <div class="m-stat">Utang<b style="color:#B45309">Rp 800 rb</b></div>
+              </div>
+              <div class="m-qa">
+                <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-nota"></use></svg>Catat</span>
+                <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-scan"></use></svg>Scan</span>
+                <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-kardus"></use></svg>Stok</span>
+                <span><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-grafik"></use></svg>Laporan</span>
+              </div>
+              <div class="m-chart">
+                <div class="m-chart-title">Arus Kas 6 Bulan</div>
+                <div class="m-bars">
+                  <i style="height:44%"></i>
+                  <i style="height:58%"></i>
+                  <i style="height:52%"></i>
+                  <i style="height:74%"></i>
+                  <i style="height:82%"></i>
+                  <i class="hi" style="height:96%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot-cap">
+            <h3>Beranda</h3>
+            <p>Pantau saldo kas, utang-piutang, dan grafik arus uang harian dalam satu layar.</p>
+          </div>
+        </div>
+
+        <!-- Layar 2: Laporan & Skor KUR -->
+        <div class="shot-item">
+          <div class="shot-phone" aria-label="Tampilan Laporan dan Skor KUR">
+            <div class="m-body">
+              <div class="m-top">
+                <span>Laporan Keuangan</span>
+                <span class="m-pill-pro">PDF/XLS</span>
+              </div>
+              <div class="m-list">
+                <div class="m-row"><span>Total Pemasukan</span><b class="up">+Rp 7.420.000</b></div>
+                <div class="m-row"><span>Belanja &amp; Operasional</span><b class="down">-Rp 3.450.000</b></div>
+                <div class="m-row"><span>Penyusutan Alat</span><b class="down">-Rp 200.000</b></div>
+                <div class="m-row tot"><span>Laba Bersih Riil</span><b style="color:var(--b6)">Rp 3.770.000</b></div>
+              </div>
+              <div class="m-kur">
+                <div class="m-kur-head">
+                  <span>Skor Kesiapan KUR</span>
+                  <span style="color:var(--g6)">88 / 100</span>
+                </div>
+                <div class="m-bar-bg"><div class="m-bar-fill"></div></div>
+                <small>Layak ajukan • Estimasi plafon aman s.d. <b>Rp 25.000.000</b> (tenor 24 bln).</small>
+              </div>
+              <div class="m-list">
+                <div class="m-row"><span>Ambil Uang Pribadi (Prive)</span><b>Rp 900.000</b></div>
+                <div class="m-row"><span>Status Pembukuan</span><b class="up">Rapi 30 Hari</b></div>
+              </div>
+              <div class="m-btn-row">
+                <span class="m-btn blue">Ekspor PDF</span>
+                <span class="m-btn soft">Ekspor Excel</span>
+              </div>
+            </div>
+          </div>
+          <div class="shot-cap">
+            <h3>Laporan &amp; Skor KUR</h3>
+            <p>Laba Rugi tersusun otomatis lengkap dengan ekspor PDF/Excel dan simulasi KUR.</p>
+          </div>
+        </div>
+
+        <!-- Layar 3: Catat Kas & Mode Privasi -->
+        <div class="shot-item">
+          <div class="shot-phone" aria-label="Tampilan Catat Kas dan Mode Privasi Kasir">
+            <div class="m-dim-wrap">
+              <div class="m-dim-bg">
+                <div class="m-blue">
+                  <small>Total Kas &amp; Bank</small>
+                  <strong>••••••••</strong>
+                </div>
+              </div>
+              <div class="m-sheet">
+                <div class="m-handle"></div>
+                <div class="m-sheet-head">
+                  <span>Catat &amp; Privasi Kasir</span>
+                  <span class="m-close-tag">Tutup</span>
+                </div>
+                <div class="m-seg">
+                  <span>Masuk / Keluar</span>
+                  <span class="on">Ambil Pribadi</span>
+                </div>
+                <div class="m-field">
+                  Nominal Transaksi
+                  <b>Rp 250.000</b>
+                </div>
+                <div class="m-field">
+                  Dompet &amp; Kategori
+                  <b style="font-size:10px">Uang Laci • Belanja Dapur (Prive)</b>
+                </div>
+                <div class="m-lock-banner">
+                  <svg class="ki xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-gembok"></use></svg>
+                  Mode Privasi Kasir Aktif (PIN 4 Digit)
+                </div>
+                <span class="m-btn blue" style="width:100%">Simpan Catatan</span>
+              </div>
+            </div>
+          </div>
+          <div class="shot-cap">
+            <h3>Catat &amp; Privasi Kasir</h3>
+            <p>Pisahkan uang pribadi dan sembunyikan total saldo saat HP dipegang kasir.</p>
+          </div>
+        </div>
+
+        <!-- Layar 4: Sera AI -->
+        <div class="shot-item">
+          <div class="shot-phone" aria-label="Tampilan Asisten Cerdas Sera AI">
+            <div class="m-dim-wrap">
+              <div class="m-dim-bg">
+                <div class="m-blue">
+                  <small>Total Kas &amp; Bank</small>
+                  <strong>Rp 14,97 jt</strong>
+                </div>
+              </div>
+              <div class="m-sheet">
+                <div class="m-handle"></div>
+                <div class="m-sheet-head">
+                  <span class="flex items-center gap-1.5"><svg class="ki xs" style="color:var(--b6)" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-teman-ai"></use></svg> Sera AI</span>
+                  <span class="m-close-tag">Tutup</span>
+                </div>
+                <div class="m-chat">
+                  <div class="m-bub">Halo! Aku <b>Sera AI</b>, asisten keuangan Kasera. Tanya apa saja soal laba, stok, atau KUR.</div>
+                  <div class="m-bub me">Laba minggu ini gimana?</div>
+                  <div class="m-bub">Laba bersih naik <b>12,4%</b>! Stok minyak goreng sisa 4 pcs, siap restok ya.</div>
+                </div>
+                <div class="m-chips">
+                  <span>Cek Laba Bersih</span>
+                  <span>Stok Menipis</span>
+                  <span>Tips KUR</span>
+                </div>
+                <div class="m-input">
+                  <span>Tanya Sera AI...</span>
+                  <span>Kirim</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot-cap">
+            <h3>Sera AI</h3>
+            <p>Asisten keuangan berbasis AI yang menjawab kondisi toko pakai bahasa sehari-hari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKET HARGA -->
+  <section id="harga" class="sec alt">
+    <div class="wrap">
+      <div class="sh">
+        <span class="kick">Paket Harga</span>
+        <h2>Harga transparan, tanpa biaya tersembunyi</h2>
+        <p>Mulai gratis selamanya, naik ke Pro kalau usahamu sudah butuh lebih.</p>
+        <div class="sw mt-6" role="group" aria-label="Periode langganan">
+          <button type="button" data-p="w" aria-pressed="false">Mingguan</button>
+          <button type="button" class="on" data-p="m" aria-pressed="true">Bulanan</button>
+          <button type="button" data-p="y" aria-pressed="false">Tahunan (Hemat 2 Bulan)</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7 max-w-4xl mx-auto">
+        <div class="card plan">
+          <span class="tag tg" style="align-self:flex-start">Selamanya</span>
+          <h3 class="mt-3">Kasera Gratis</h3>
+          <div class="amt">Rp 0 <span class="per">/ selamanya</span></div>
+          <ul>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Catat kas harian &amp; QRIS</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Pisah uang pribadi (prive)</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Manajemen stok &amp; susut dasar</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Artikel edukasi keuangan</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Kuota tanya Sera AI harian</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Backup data .json</span></li>
+          </ul>
+          <a class="btn btn-o" href="https://kasera-app.vercel.app" target="_blank" rel="noopener noreferrer">Mulai Gratis</a>
+        </div>
+
+        <div class="card plan pro">
+          <span class="tag tp trial">Trial 7 Hari Gratis</span>
+          <span class="tag tp" style="align-self:flex-start">Paling Populer</span>
+          <h3 class="mt-3">Kasera Pro</h3>
+          <div class="amt"><span id="amt">Rp 25.000</span> <span class="per" id="per">/bulan</span></div>
+          <span class="save" id="save">Hemat 30,6% vs mingguan • Paling populer</span>
+          <ul>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span><b>Semua fitur Gratis</b></span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Kamera Scan Nota AI (OCR)</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Ekspor PDF &amp; Excel siap KUR</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Pengingat piutang 1-klik via WhatsApp</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Mode Privasi Kasir (PIN) + Audit Log</span></li>
+            <li><svg class="ki mt" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tick"></use></svg><span>Akses penuh Sera AI</span></li>
+          </ul>
+          <a class="btn btn-p" href="https://kasera-app.vercel.app" target="_blank" rel="noopener noreferrer">Coba Trial 7 Hari</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL EDUKASI -->
+  <section id="edukasi" class="sec">
+    <div class="wrap">
+      <div class="sh">
+        <span class="kick">Service &amp; Educate</span>
+        <h2>Portal Edukasi Keuangan UMKM</h2>
+        <p>Bacaan singkat dan praktis, ditulis untuk pedagang, bukan akuntan.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <button class="card acard" type="button" data-modal="art0" data-title="Cara Simpel Pisahkan Uang Warung &amp; Uang Dapur Tanpa Ribet">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-rumah"></use></svg></div>
+          <span class="tag tg">Dasar Kas</span>
+          <h3>Cara Simpel Pisahkan Uang Warung &amp; Uang Dapur Tanpa Ribet</h3>
+          <span class="more">Baca artikel <svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-panah-kanan"></use></svg></span>
+        </button>
+
+        <button class="card acard" type="button" data-modal="art1" data-title="Kenapa Kulkas &amp; Etalase Harus Dihitung Penyusutannya?">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-perkakas"></use></svg></div>
+          <span class="tag tg">Akuntansi Santai</span>
+          <h3>Kenapa Kulkas &amp; Etalase Harus Dihitung Penyusutannya?</h3>
+          <span class="more">Baca artikel <svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-panah-kanan"></use></svg></span>
+        </button>
+
+        <button class="card acard" type="button" data-modal="art2" data-title="3 Laporan Keuangan Wajib Agar Pengajuan KUR Bank Cepat Disetujui">
+          <div class="itile"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bank"></use></svg></div>
+          <span class="tag tg">Naik Kelas</span>
+          <h3>3 Laporan Keuangan Wajib Agar Pengajuan KUR Bank Cepat Disetujui</h3>
+          <span class="more">Baca artikel <svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-panah-kanan"></use></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEMITRAAN & KLINIK PEMBUKUAN -->
+  <section id="kemitraan" class="sec alt">
+    <div class="wrap">
+      <div class="partner">
+        <span class="badge" style="color:var(--n9)"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tim"></use></svg> Kemitraan &amp; Komunitas</span>
+        <h2 class="mt-4">Klinik Pembukuan Santai bersama Tim Kasera</h2>
+        <p>Kami mengajak asosiasi UMKM, paguyuban pedagang, koperasi, dan inkubator bisnis kampus untuk mengadakan sesi belajar pembukuan yang ringan, praktis, dan langsung praktik di HP.</p>
+        <div class="flex flex-wrap gap-2 mb-7">
+          <span class="chip"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-toko"></use></svg> Asosiasi UMKM (mis. ASPIKMAS)</span>
+          <span class="chip"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tim"></use></svg> Paguyuban pedagang</span>
+          <span class="chip"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bank"></use></svg> Koperasi</span>
+          <span class="chip"><svg class="ki sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-buku"></use></svg> Inkubator bisnis kampus</span>
+        </div>
+        <a class="btn btn-y" href="https://wa.me/6285875275636?text=Halo%20Tim%20Kasera,%20saya%20tertarik%20kolaborasi%20Klinik%20Pembukuan%20UMKM" target="_blank" rel="noopener noreferrer">
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-chat"></use></svg> Ajukan Kemitraan via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="sec">
+    <div class="wrap" style="max-width:780px">
+      <div class="sh">
+        <span class="kick">FAQ</span>
+        <h2>Pertanyaan yang sering ditanyakan</h2>
+      </div>
+
+      <div class="card fq">
+        <button class="fqb" type="button" aria-expanded="false" aria-controls="fa0">
+          <span>Apakah Kasera bisa dipakai offline?</span>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bawah"></use></svg>
+        </button>
+        <div class="fqa" id="fa0"><div><p>Bisa. Kasera dirancang offline-first: catatan tersimpan di HP dan tetap bisa dipakai tanpa internet. Fitur yang butuh internet, seperti Sera AI dan Scan Nota, aktif saat kamu online.</p></div></div>
+      </div>
+
+      <div class="card fq">
+        <button class="fqb" type="button" aria-expanded="false" aria-controls="fa1">
+          <span>Apakah aman kalau HP dipegang kasir?</span>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bawah"></use></svg>
+        </button>
+        <div class="fqa" id="fa1"><div><p>Aman. Aktifkan Mode Privasi Kasir dengan PIN 4 digit: saldo, laba bersih, dan tombol hapus disembunyikan, sementara setiap perubahan tercatat di Audit Log.</p></div></div>
+      </div>
+
+      <div class="card fq">
+        <button class="fqb" type="button" aria-expanded="false" aria-controls="fa2">
+          <span>Bagaimana cara kerja Trial 7 Hari?</span>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bawah"></use></svg>
+        </button>
+        <div class="fqa" id="fa2"><div><p>Pilih Kasera Pro dan semua fitur Pro terbuka gratis selama 7 hari. Kalau tidak berlangganan, akunmu otomatis kembali ke paket Gratis dan data tetap aman.</p></div></div>
+      </div>
+
+      <div class="card fq">
+        <button class="fqb" type="button" aria-expanded="false" aria-controls="fa3">
+          <span>Apakah cocok untuk yang tidak paham akuntansi?</span>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bawah"></use></svg>
+        </button>
+        <div class="fqa" id="fa3"><div><p>Sangat cocok. Kasera memakai bahasa sehari-hari seperti “uang laci” dan “ambil uang pribadi”. Istilah akuntansi dijelaskan lewat artikel edukasi singkat.</p></div></div>
+      </div>
+
+      <div class="card fq">
+        <button class="fqb" type="button" aria-expanded="false" aria-controls="fa4">
+          <span>Bagaimana cara backup data kalau ganti HP?</span>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-bawah"></use></svg>
+        </button>
+        <div class="fqa" id="fa4"><div><p>Unduh file backup berformat .json dari menu Pengaturan (tersedia di paket Gratis), simpan di tempat aman, lalu pulihkan di HP barumu.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="grid md:grid-cols-4 gap-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5 font-extrabold text-xl text-white">
+          <img src="assets/logo-kasera.svg" alt="Logo Kasera" class="lg">
+          Kasera
+        </div>
+        <p class="mt-4" style="max-width:380px;font-size:14px">Kas rapi, usaha naik. Aplikasi pembukuan cerdas untuk UMKM dagang Indonesia: mudah, jujur, dan siap naik kelas.</p>
+      </div>
+      <div>
+        <h5>Tautan Cepat</h5>
+        <div class="fl">
+          <a href="#fitur">Fitur</a>
+          <a href="#tampilan">Tampilan</a>
+          <a href="#harga">Harga</a>
+          <a href="#edukasi">Edukasi</a>
+          <a href="#kemitraan">Kemitraan</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h5>Kontak</h5>
+        <div class="fl">
+          <a href="mailto:kaseraumkm@gmail.com">kaseraumkm@gmail.com</a>
+          <a href="https://instagram.com/kaseraumkm.app" target="_blank" rel="noopener noreferrer">Instagram @kaseraumkm.app</a>
+          <a href="https://www.tiktok.com/@kaseraumkm.app" target="_blank" rel="noopener noreferrer">TikTok @kaseraumkm.app</a>
+          <a href="https://facebook.com/kaseraumkm.app" target="_blank" rel="noopener noreferrer">Facebook kaseraumkm.app</a>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between gap-4 mt-10 pt-6" style="border-top:1px solid rgba(255,255,255,.15);font-size:13px">
+      <span>© 2026 Kasera (kaseraumkm.id) — Dikembangkan oleh Tim Kasera, P2MW Universitas Muhammadiyah Purwokerto.</span>
+      <span class="flex gap-5">
+        <button class="lk" type="button" data-modal="priv" data-title="Kebijakan Privasi (Privacy Policy)">Kebijakan Privasi (Privacy Policy)</button>
+        <button class="lk" type="button" data-modal="term" data-title="Syarat &amp; Ketentuan">Syarat &amp; Ketentuan</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL & TOAST -->
+<div id="mo" class="mo" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <div class="mh">
+      <h3 id="mt"></h3>
+      <button id="mx" class="x" type="button" aria-label="Tutup">
+        <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><use href="#ki-tutup"></use></svg>
+      </button>
+    </div>
+    <div id="mb"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- JavaScript Terpisah -->
+<script src="js/data.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

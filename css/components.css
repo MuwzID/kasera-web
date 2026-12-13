@@ -1,0 +1,286 @@
+/* =========================================================
+   KASERA WEB — KOMPONEN UI (TOMBOL, KARTU, IKON, MODAL)
+   ========================================================= */
+
+/* Ikon SVG Kustom Kasera */
+.ki {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-block;
+}
+
+.ki.sm {
+  width: 18px;
+  height: 18px;
+}
+
+.ki.xs {
+  width: 14px;
+  height: 14px;
+}
+
+.ki.mt {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--g6);
+}
+
+/* Tombol Taktil 3D */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 18px;
+  font-weight: 800;
+  font-size: 15px;
+  font-family: inherit;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: 5px;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+}
+
+.btn-p {
+  background: linear-gradient(180deg, #2AA6FF, #0074E8);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--sh);
+  --ki-accent: var(--y4);
+}
+
+.btn-p:active {
+  box-shadow: 0 2px 0 var(--sh);
+}
+
+.btn-o,
+button.btn-o {
+  background: #fff;
+  color: var(--n9);
+  border: 2px solid #C2DCFF;
+  box-shadow: 0 4px 0 #C2DCFF;
+}
+
+.btn-y {
+  background: linear-gradient(180deg, #FFE066, #F5B800);
+  color: var(--n9);
+  box-shadow: 0 5px 0 #D49B00;
+  --ki-accent: #fff;
+}
+
+.btn.sm {
+  padding: 10px 18px;
+  font-size: 14px;
+  border-radius: 14px;
+}
+
+/* Kartu & Lencana */
+.card {
+  background: #fff;
+  border: 1.5px solid var(--bd);
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #DEECFF;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--bd);
+  box-shadow: 0 3px 0 #DEECFF;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--n9);
+}
+
+.itile {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--b1);
+  color: var(--b6);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 #C6E1F8;
+  flex: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tg {
+  background: var(--g1);
+  color: var(--g6);
+}
+
+.tp {
+  background: linear-gradient(135deg, #FFE066, #F5B800);
+  color: var(--n9);
+}
+
+.chip {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Switcher Siklus Harga */
+.sw {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #DCEBFF;
+  border-radius: 18px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.sw button {
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  color: var(--n7);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.sw button.on {
+  background: #fff;
+  color: var(--b6);
+  box-shadow: 0 3px 0 var(--bd);
+}
+
+/* Modal & Bottom Sheet */
+.mo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(11, 40, 99, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.mo.open {
+  display: flex;
+}
+
+.sheet {
+  background: #fff;
+  width: 100%;
+  max-width: 660px;
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 28px 28px 0 0;
+  padding: 24px;
+  animation: up 0.25s;
+}
+
+@media (min-width: 640px) {
+  .mo {
+    align-items: center;
+  }
+  .sheet {
+    border-radius: 28px;
+  }
+}
+
+.sheet h4 {
+  margin: 18px 0 4px;
+  font-size: 15px;
+}
+
+.sheet p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.steps {
+  padding-left: 22px;
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  line-height: 1.65;
+}
+
+.mh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mh h3 {
+  font-size: 1.25rem;
+}
+
+.x,
+button.x {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--bd);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--bd);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--n9);
+  flex: none;
+}
+
+/* Toast Notifikasi */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--n9);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 200;
+  transition: 0.3s;
+  max-width: 92vw;
+  text-align: center;
+  --ki-accent: var(--y4);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
