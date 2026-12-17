@@ -64,10 +64,11 @@
     });
   });
 
-  /* 5. Switcher Harga (Mingguan / Bulanan / Tahunan) */
+  /* 5. Switcher Harga (Mingguan / Bulanan / Tahunan / Pro + Community) */
   const amtEl = $('#amt');
   const perEl = $('#per');
   const saveEl = $('#save');
+  const planTitleEl = $('#planTitle');
 
   function applyPrice(cycleKey) {
     const plan = data.pricing[cycleKey];
@@ -76,6 +77,9 @@
     perEl.textContent = plan.period;
     saveEl.textContent = plan.note;
     saveEl.hidden = !plan.note;
+    if (planTitleEl) {
+      planTitleEl.textContent = cycleKey === 'c' ? 'Kasera Pro + Community' : 'Kasera Pro';
+    }
   }
 
   $$('.sw button').forEach((btn) => {
