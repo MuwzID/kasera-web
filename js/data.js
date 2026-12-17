@@ -1,7 +1,3 @@
-/* =========================================================
-   KASERA WEB — DATA HARGA, ARTIKEL EDUKASI & DOKUMEN LEGAL
-   ========================================================= */
-
 window.KaseraWebData = {
   pricing: {
     w: {
@@ -18,12 +14,17 @@ window.KaseraWebData = {
       amount: 'Rp 250.000',
       period: '/tahun',
       note: 'Setara Rp 20.833/bln • Hemat 2 bulan (Rp 50 rb)'
+    },
+    c: {
+      amount: 'Rp 40.000',
+      period: '/bulan',
+      note: 'Bundel Pro + Grup Diskusi & Klinik Pembukuan UMKM'
     }
   },
 
   modals: {
     art0: {
-      title: 'Cara Simpel Pisahkan Uang Warung & Uang Dapur Tanpa Ribet',
+      title: 'Cara Simpel Pisahkan Uang Usaha & Uang Dapur Tanpa Ribet',
       html: `
         <ol class="steps">
           <li>Catat setiap pengambilan pribadi lewat kategori “Ambil Uang Pribadi” supaya tidak tercampur biaya usaha.</li>
@@ -34,10 +35,10 @@ window.KaseraWebData = {
       `
     },
     art1: {
-      title: 'Kenapa Kulkas & Etalase Harus Dihitung Penyusutannya?',
+      title: 'Kenapa Freezer, Kulkas & Peralatan Harus Dihitung Penyusutannya?',
       html: `
         <ol class="steps">
-          <li>Alat toko makin lama makin aus dan suatu saat pasti harus diservis atau diganti.</li>
+          <li>Peralatan usaha makin lama makin aus dan suatu saat pasti harus diservis atau diganti.</li>
           <li>Sisihkan sekitar 2%–5% nilai alat per bulan sebagai dana cadangan ganti alat.</li>
           <li>Laba bersih jadi lebih jujur karena biaya pemakaian peralatan sudah ikut terhitung.</li>
           <li>Di Kasera, kamu cukup isi harga beli dan persen susut sekali saja—sisanya dihitung otomatis tiap bulan.</li>
@@ -45,13 +46,13 @@ window.KaseraWebData = {
       `
     },
     art2: {
-      title: '3 Laporan Keuangan Wajib Agar Pengajuan KUR Bank Cepat Disetujui',
+      title: '3 Catatan Keuangan Penting Biar Administrasi Usaha Makin Rapi',
       html: `
         <ol class="steps">
-          <li><strong>Laporan Laba Rugi:</strong> Menunjukkan usahamu benar-benar untung dan konsisten dari bulan ke bulan.</li>
-          <li><strong>Laporan Arus Kas:</strong> Membuktikan uang masuk dan keluar tercatat rapi setiap hari.</li>
-          <li><strong>Daftar Utang-Piutang:</strong> Memperlihatkan kewajiban usaha yang jelas dan terkendali.</li>
-          <li>Pisahkan uang pribadi dari kas usaha supaya angka laporan mudah dipercaya petugas bank.</li>
+          <li><strong>Laporan Laba Rugi:</strong> Menunjukkan keuntungan bersih usahamu secara jujur dan konsisten dari bulan ke bulan.</li>
+          <li><strong>Laporan Arus Kas:</strong> Membuktikan uang masuk, belanja bahan, dan saldo kas tercatat rapi setiap hari.</li>
+          <li><strong>Daftar Utang-Piutang:</strong> Memperlihatkan tagihan pelanggan dan kewajiban ke pemasok secara jelas dan terkendali.</li>
+          <li>Pisahkan uang pribadi dari kas usaha supaya administrasi usahamu makin siap saat suatu hari dibutuhkan.</li>
         </ol>
       `
     },
@@ -61,19 +62,19 @@ window.KaseraWebData = {
         <h4>1. Data yang Kami Kumpulkan</h4>
         <p>Nama pemilik, nama usaha, dan email saat mendaftar; catatan keuangan yang kamu masukkan sendiri; serta foto nota hanya ketika kamu memakai fitur Scan Nota.</p>
         <h4>2. Penyimpanan Data</h4>
-        <p>Catatan disimpan di perangkatmu (offline-first). Backup berformat .json dibuat dan disimpan atas kendalimu sendiri.</p>
+        <p>Pada versi prototipe saat ini, catatan disimpan secara lokal di perangkatmu (offline-first). Backup berformat .json dibuat dan disimpan atas kendalimu sendiri.</p>
         <h4>3. Penggunaan Data</h4>
         <p>Data dipakai untuk menjalankan fitur seperti laporan, pengingat, dan Sera AI, serta untuk meningkatkan layanan. Kami tidak menjual data pengguna dan tidak menampilkan iklan.</p>
         <h4>4. Izin Perangkat</h4>
         <p>Kamera (Scan Nota), penyimpanan atau unduhan (ekspor laporan dan backup), dan notifikasi (pengingat tagihan). Izin bisa kamu cabut kapan saja lewat pengaturan perangkat.</p>
-        <h4>5. Pemrosesan oleh AI</h4>
-        <p>Foto nota dan pertanyaan ke Sera AI diproses untuk menghasilkan jawaban. Jangan mengirim data sensitif seperti nomor kartu, PIN, atau kata sandi.</p>
+        <h4>5. Pemrosesan OCR &amp; Sera AI</h4>
+        <p>Pemindaian nota (OCR) diproses langsung di perangkatmu. Untuk pertanyaan ke Sera AI, sistem hanya mengirim ringkasan angka agregat tanpa identitas pribadi sensitif. Jangan mengirim nomor kartu, PIN, atau kata sandi.</p>
         <h4>6. Berbagi dengan Pihak Ketiga</h4>
-        <p>Data hanya dibagikan kepada penyedia infrastruktur yang diperlukan (hosting dan layanan AI) atau jika diwajibkan oleh hukum yang berlaku.</p>
+        <p>Data hanya diproses melalui penyedia infrastruktur yang diperlukan (hosting dan layanan API AI) atau jika diwajibkan oleh hukum yang berlaku.</p>
         <h4>7. Hak Pengguna</h4>
         <p>Kamu berhak mengakses, mengubah, dan menghapus datamu kapan saja lewat menu Pengaturan. Untuk permintaan penghapusan akun, hubungi kaseraumkm@gmail.com.</p>
         <h4>8. Keamanan &amp; Anak</h4>
-        <p>Kami menyediakan PIN Mode Kasir dan Audit Log untuk membantu menjaga datamu. Layanan ini tidak ditujukan untuk anak di bawah 13 tahun.</p>
+        <p>Kami menyediakan Mode Privasi PIN dan Audit Log untuk membantu menjaga tampilan datamu. Layanan ini tidak ditujukan untuk anak di bawah 13 tahun.</p>
         <h4>9. Perubahan &amp; Kontak</h4>
         <p>Kebijakan dapat diperbarui dan versi terbaru selalu tersedia di halaman ini. Pertanyaan? Hubungi kaseraumkm@gmail.com. Terakhir diperbarui: Desember 2026.</p>
       `
@@ -84,11 +85,11 @@ window.KaseraWebData = {
         <h4>1. Penerimaan Syarat</h4>
         <p>Dengan memakai Kasera, kamu menyetujui syarat dan ketentuan ini. Jika tidak setuju, mohon hentikan penggunaan layanan.</p>
         <h4>2. Sifat Layanan</h4>
-        <p>Kasera adalah alat bantu pencatatan keuangan UMKM. Laporan, Skor KUR, dan simulasi plafon bersifat perkiraan, bukan nasihat akuntansi, pajak, atau keuangan resmi, dan bukan jaminan persetujuan KUR.</p>
+        <p>Kasera adalah alat bantu pencatatan keuangan usaha mikro. Laporan dan Indikator Kesiapan Administrasi bersifat panduan internal kerapian pembukuan, bukan nasihat akuntansi, pajak, atau keuangan resmi, dan bukan jaminan persetujuan pembiayaan/kredit dari lembaga mana pun.</p>
         <h4>3. Akun &amp; Keamanan</h4>
-        <p>Kamu bertanggung jawab atas keakuratan data yang dimasukkan serta menjaga kerahasiaan akun dan PIN Mode Kasir.</p>
+        <p>Kamu bertanggung jawab atas keakuratan data yang dimasukkan serta menjaga kerahasiaan akun dan PIN Mode Privasi.</p>
         <h4>4. Paket &amp; Pembayaran</h4>
-        <p>Paket Gratis tersedia selamanya. Kasera Pro tersedia dengan pilihan siklus Mingguan (Rp 9.000/minggu), Bulanan (Rp 25.000/bulan), atau Tahunan (Rp 250.000/tahun), disertai Trial 7 Hari Gratis. Tarif dan fitur dapat berubah dengan pemberitahuan lebih dulu.</p>
+        <p>Paket Gratis tersedia selamanya (kuota 5 chat Sera AI/hari). Kasera Pro tersedia dalam pilihan Mingguan (Rp 9.000/minggu), Bulanan (Rp 25.000/bulan), Tahunan (Rp 250.000/tahun), dan Bundel Pro + Community (Rp 40.000/bulan) dengan kuota wajar 100 chat Sera AI/bulan serta Trial 7 Hari Gratis.</p>
         <h4>5. Penggunaan yang Dilarang</h4>
         <p>Dilarang memakai Kasera untuk aktivitas melanggar hukum, memalsukan pembukuan, atau mengganggu sistem dan pengguna lain.</p>
         <h4>6. Hak Kekayaan Intelektual</h4>
