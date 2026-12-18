@@ -40,7 +40,7 @@ window.KaseraWebData = {
         <ol class="steps">
           <li>Peralatan usaha makin lama makin aus dan suatu saat pasti harus diservis atau diganti.</li>
           <li>Sisihkan sekitar 2%–5% nilai alat per bulan sebagai dana cadangan ganti alat.</li>
-          <li>Laba bersih jadi lebih jujur karena biaya pemakaian peralatan sudah ikut terhitung.</li>
+          <li>Perhitungan hasil usaha jadi lebih rapi karena biaya pemakaian peralatan sudah ikut diperhitungkan.</li>
           <li>Di Kasera, kamu cukup isi harga beli dan persen susut sekali saja—sisanya dihitung otomatis tiap bulan.</li>
         </ol>
       `
@@ -49,7 +49,7 @@ window.KaseraWebData = {
       title: '3 Catatan Keuangan Penting Biar Administrasi Usaha Makin Rapi',
       html: `
         <ol class="steps">
-          <li><strong>Laporan Laba Rugi:</strong> Menunjukkan keuntungan bersih usahamu secara jujur dan konsisten dari bulan ke bulan.</li>
+          <li><strong>Laporan Laba Rugi:</strong> Merangkum pemasukan, biaya usaha, dan penyusutan secara rapi dari bulan ke bulan.</li>
           <li><strong>Laporan Arus Kas:</strong> Membuktikan uang masuk, belanja bahan, dan saldo kas tercatat rapi setiap hari.</li>
           <li><strong>Daftar Utang-Piutang:</strong> Memperlihatkan tagihan pelanggan dan kewajiban ke pemasok secara jelas dan terkendali.</li>
           <li>Pisahkan uang pribadi dari kas usaha supaya administrasi usahamu makin siap saat suatu hari dibutuhkan.</li>
@@ -85,7 +85,7 @@ window.KaseraWebData = {
         <h4>1. Penerimaan Syarat</h4>
         <p>Dengan memakai Kasera, kamu menyetujui syarat dan ketentuan ini. Jika tidak setuju, mohon hentikan penggunaan layanan.</p>
         <h4>2. Sifat Layanan</h4>
-        <p>Kasera adalah alat bantu pencatatan keuangan usaha mikro. Laporan dan Indikator Kesiapan Administrasi bersifat panduan internal kerapian pembukuan, bukan nasihat akuntansi, pajak, atau keuangan resmi, dan bukan jaminan persetujuan pembiayaan/kredit dari lembaga mana pun.</p>
+        <p>Kasera adalah alat bantu pencatatan keuangan usaha mikro. Laporan dan Indikator Kesiapan Administrasi bersifat panduan internal kerapian pembukuan usaha, bukan nasihat akuntansi, pajak, atau keuangan resmi.</p>
         <h4>3. Akun &amp; Keamanan</h4>
         <p>Kamu bertanggung jawab atas keakuratan data yang dimasukkan serta menjaga kerahasiaan akun dan PIN Mode Privasi.</p>
         <h4>4. Paket &amp; Pembayaran</h4>
